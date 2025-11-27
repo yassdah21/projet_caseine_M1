@@ -1,0 +1,33 @@
+#!/bin/bash
+
+validator_ps_openbox = r"""
+# Vérifie que exo.sh contient bien une commande ps suivie de grep openbox
+# Variantes acceptées : ps aux | grep openbox, ps -aux | grep openbox, ps -ef | grep openbox
+
+grep -qE 'ps\s+(-aux|aux|-ef)\s*\|\s*grep\s+openbox' exo.sh
+if [ $? -ne 0 ]; then
+    echo "Erreur : la commande est absente ou incorrecte"
+    exit 1
+fi
+
+# Exécution de la commande pour vérifier qu'elle ne renvoie pas d'erreur
+bash exo.sh > sortie.txt 2>&1
+retval=$?
+if [ $retval -ne 0 ]; then
+    echo "Erreur : exécution de exo.sh a échoué"
+    exit 1
+fi
+
+exit 0
+"""
+
+test_cases = {
+    'exo.sh': {
+        'validator': validator_ps_openbox,
+        'tests': {
+            'test_1': {
+                'args': []
+            }
+        }
+    }
+}
